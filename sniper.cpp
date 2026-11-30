@@ -7,11 +7,12 @@
 
 char sniperTemp;
 
+
 void GunsSniper::reload() {
 	gunsAnimations::ak47ReloadA;
 	gunsSounds::ak47ReloadS;
 
-	finishReload(sniperMaxClipAmmo, sniperClipAmmoCurrent, SniperSpareClips);
+	finishReload(sniperMaxClipAmmo, sniperClipAmmoCurrent, sniperSpareClips);
 }
 
 void GunsSniper::shoot() {

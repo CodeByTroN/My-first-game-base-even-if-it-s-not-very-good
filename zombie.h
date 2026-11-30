@@ -4,15 +4,15 @@
 #include "animations.h"
 #include "sounds.h"
 
-Entity zombie1; //main zombie spawn
+inline Entity zombie1; //main zombie spawn
 
-Entity zombie;	// test spawn0.
+inline Entity zombie;	// test spawn0.
 
 
-void SpawnZombie(Entity entity) {}
+void SpawnZombie(Entity& entity);
 class EntityZombie {
-	void Move() {};
-	void Hit() {};
+	void Move();
+	void Hit();
 
 private:
 	int zombieHP = 100; // zombie health

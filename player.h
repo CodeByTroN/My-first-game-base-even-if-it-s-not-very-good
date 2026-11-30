@@ -3,11 +3,11 @@
 #include "program.h"
 #include "entity.h"
 
-Entity player; //create game player
+inline Entity player; //create game player
 
 class Player {
 public:
-	void Move() {};
+	void Move();
 };
 
-int PlayerHealth = 100; //player hp
+extern int PlayerHealth; //player hp

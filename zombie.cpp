@@ -13,7 +13,7 @@ void EntityZombie::Hit() {
 	
 }
 
-void SpawnZombie(Entity entity) {
+void SpawnZombie(Entity& entity) {
 	entity.worldCoordX = rand() % 101;
 	entity.worldCoordY = rand() % 101;
 	entity.hp = 100;

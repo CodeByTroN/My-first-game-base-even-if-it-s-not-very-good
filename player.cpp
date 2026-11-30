@@ -11,3 +11,4 @@ void Player::Move() {
 	EntityMove(player);
 }
 
+int PlayerHealth = 100;

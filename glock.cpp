@@ -3,6 +3,7 @@
 #include "animations.h"
 #include "sounds.h"
 #include "glock.h"
+#include "program.h"
 
 char glockTemp;
 

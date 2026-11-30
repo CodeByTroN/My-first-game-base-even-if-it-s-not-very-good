@@ -1,27 +1,35 @@
 #pragma once
 #include <iostream>
-#include "gunsFunctions.h"
-#include "zombie.h"
+#include "entity.h"
+#include <string>
+#include "glock.h"
+#include "ak47.h"
+#include "sniper.h"
 
-void errorOutput(std::string error) {}
+void errorOutput(std::string error);
 
-void proceduralOutput(std::string output) {}
+void proceduralOutput(std::string output);
 
 //main actions
-void TakeGunAction() {}
+void Menu();
 
-void GunGlockActionShoot() {}
-void GunGlockActionReload(){}
-void GunGlockActionAnimation() {}
+void TakeGunAction();
 
-void GunAk47ActionShoot() {}
-void GunAk47ActionReload() {}
-void GunAk47ActionAnimation() {}
+void ActionChooseGlock();
+void ActionChooseAk47();
+void ActionChooseSniper();
 
-void GunSniperActionShoot() {}
-void GunSniperActionReload() {}
-void GunSniperActionAnimation() {}
+void ActionShootGlock(GunsGlock& TempGlock);
+void GunGlockActionReload();
+void GunGlockActionAnimation();
+
+void ActionShootAk47(GunsAk47& TempAk47);
+void GunAk47ActionReload();
+void GunAk47ActionAnimation();
+
+void ActionShootSniper(GunsSniper& TempSniper);
+void GunSniperActionReload();
+void GunSniperActionAnimation();
 
 
-
-void nearMonstersAction(Entity entity) {}
+void nearMonstersAction(Entity& entity);
