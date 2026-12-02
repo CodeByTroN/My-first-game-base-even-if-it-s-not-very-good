@@ -3,7 +3,7 @@
 #include "animations.h"
 #include "sounds.h"
 #include "program.h"
-#include "gunsFunctions.h"
+#include "gunsFunctions.h" 
 
 char sniperTemp;
 
@@ -22,8 +22,12 @@ void GunsSniper::shoot() {
 			std::cout << "You dont have ammo, reload.";
 		return;
 	}
+	std::cout << "Ammo in main clip: " << sniperClipAmmoCurrent
+		<< ", Spare clips: " << sniperSpareClips << "\n";
 	proceduralOutput("Shoot!");
 	sniperClipAmmoCurrent -= 1;
+	std::cout << "Ammo in main clip: " << sniperClipAmmoCurrent
+		<< ", Spare clips: " << sniperSpareClips << "\n";
 }
 
 void GunsSniper::ShowAnimation()

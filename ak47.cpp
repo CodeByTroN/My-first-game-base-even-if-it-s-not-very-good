@@ -21,6 +21,8 @@ void GunsAk47::shoot() {
 			std::cout << "You dont have ammo, reload.";
 		return;
 	}
+	std::cout << "Ammo in main clip: " << ak47ClipAmmoCurrent
+		<< ", Spare clips: " << Ak47SpareClips << "\n";
 	proceduralOutput("Shoot!");
 	ak47ClipAmmoCurrent -= 1;
 }

@@ -16,6 +16,7 @@ struct Entity {
 	int worldCoordX;
 	int worldCoordY;
 	EntityZoneCoords entityCoordsZone;
+	int damage;
 };
 
 Entity SpawnEntity(Entity& entity);
@@ -24,10 +25,10 @@ void moveCoords(Entity& entity, int numberX, int numberY);
 
 void EntityMove(Entity& entity);
 
-void EntityZone(Entity& entity, EntityZoneCoords& entityZone); //entity zone coords
+void SetEntityZone(Entity& entity); //entity zone coords
 
 void EventKilled(Entity& entity); //entity dead
 
-void EntityHit(Entity& entity, int entityDamage);
+void EntityHit(Entity& entity, Entity entity2);
 
-bool CheckZone(Entity& entity1, Entity& entity2, int entity2Damage); // player in mostrer zone?
+bool CheckZone(Entity entity1, Entity entity2); // player in mostrer zone?

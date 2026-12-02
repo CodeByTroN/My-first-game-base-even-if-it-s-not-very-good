@@ -9,39 +9,50 @@
 
 Entity SpawnEntity(Entity& entity) {
 	entity.hp = 100;
-	entity.name = "zombie"; // now in game only zombie
-	if (entity.hp < 0 || entity.hp > 100) { proceduralOutput("Incorect health meaning."); return entity; }
+	entity.name = "player";
 
-	if (entity.worldCoordX > worldXMaxDistance) { entity.worldCoordX = worldXMaxDistance; }
-	if (entity.worldCoordY > worldYMaxDistance) { entity.worldCoordY = worldYMaxDistance; }
-	entity.worldCoordX = rand() % 101;
-	entity.worldCoordY = rand() % 101;
-	if (entity.worldCoordX < 0) { entity.worldCoordX = worldXMaxDistance; }
-	if (entity.worldCoordY < 0) { entity.worldCoordY = worldYMaxDistance; }
+	entity.worldCoordX = rand() % (worldXMaxDistance + 1);
+	entity.worldCoordY = rand() % (worldYMaxDistance + 1);
+	if (entity.worldCoordX < 0) { entity.worldCoordX = worldXMinDistance; }
+	if (entity.worldCoordX > 100) { entity.worldCoordX = worldXMaxDistance; }
+	if (entity.worldCoordY < 0) { entity.worldCoordY = worldYMinDistance; }
+	if (entity.worldCoordY > 100) { entity.worldCoordY = worldYMaxDistance; }
 
 	return entity;
 }
 
-void moveCoords(Entity& entity, int numberX, int numberY) {
-	int MoveMaxCoordX = numberX + 10;
-	int MoveMaxCoordY = numberY + 10;
-	if (MoveMaxCoordX < 0) { MoveMaxCoordX = 0; }
-	if (MoveMaxCoordY < 0) { MoveMaxCoordY = 0; }
-	if (MoveMaxCoordX > 100) { MoveMaxCoordX = 100; }
-	if (MoveMaxCoordY > 100) { MoveMaxCoordY = 100; }
-	if (entity.worldCoordX <= numberX) { entity.worldCoordX = rand() % MoveMaxCoordX; }
-	if (entity.worldCoordY <= numberY) { entity.worldCoordY = rand() % MoveMaxCoordY; }
+void moveCoords(Entity& entity) {
+	int numberX = rand() % 2;
+	int numberY = rand() % 2;
+
+	if (numberX == 0) { entity.worldCoordX += 10; }
+	else {
+		entity.worldCoordX -= 10;
+	}
+	if (entity.worldCoordX < 0) { entity.worldCoordX = worldXMinDistance; }						// check < 0 for X
+	if (entity.worldCoordX > worldXMaxDistance) { entity.worldCoordX = worldXMaxDistance; }	// check > max distance for X
+
+	if (numberY == 0) { entity.worldCoordY += 10; }
+	else {
+		entity.worldCoordY -= 10;
+	}
+	if (entity.worldCoordY < worldYMinDistance) { entity.worldCoordY = worldYMinDistance; }		// check < 0 for Y
+	if (entity.worldCoordY > worldYMaxDistance) { entity.worldCoordY = worldYMaxDistance; }	// check > max distance for Y
 }
 
 void EntityMove(Entity& entity) {
-	moveCoords(entity, entity.worldCoordX, entity.worldCoordY);
+	moveCoords(entity);
 }
 
-void EntityZone(Entity& entity, EntityZoneCoords& entityZone) { //entity zone coords
-	entityZone.ZoneCoordXPlus = entity.worldCoordX + 5;
-	entityZone.ZoneCoordXMinus = entity.worldCoordX - 5;
-	entityZone.ZoneCoordYPlus = entity.worldCoordY + 5;
-	entityZone.ZoneCoordYMinus = entity.worldCoordY - 5;
+void SetEntityZone(Entity& entity) { //entity zone coords
+	entity.entityCoordsZone.ZoneCoordXPlus = entity.worldCoordX + 5;
+	if (entity.entityCoordsZone.ZoneCoordXPlus > 100) { entity.entityCoordsZone.ZoneCoordXPlus = 100; }
+	entity.entityCoordsZone.ZoneCoordXMinus = entity.worldCoordX - 5;
+	if (entity.entityCoordsZone.ZoneCoordXMinus < 0) { entity.entityCoordsZone.ZoneCoordXMinus = 0; }
+	entity.entityCoordsZone.ZoneCoordYPlus = entity.worldCoordY + 5;
+	if (entity.entityCoordsZone.ZoneCoordYPlus > 100) { entity.entityCoordsZone.ZoneCoordYPlus = 100; }
+	entity.entityCoordsZone.ZoneCoordYMinus = entity.worldCoordY - 5;
+	if (entity.entityCoordsZone.ZoneCoordYMinus < 0) { entity.entityCoordsZone.ZoneCoordYMinus = 0; }
 }
 
 void EventKilled(Entity& entity) { //entity dead
@@ -50,17 +61,28 @@ void EventKilled(Entity& entity) { //entity dead
 	entity.worldCoordY = -1;
 }
 
-void EntityHit(Entity& entity, int entityDamage)
+void EntityHit(Entity& entity, Entity entity2)
 {
 	if (entity.hp <= 0) { proceduralOutput("You dead."); return; }
-	entity.hp -= entityDamage;
-	proceduralOutput("Zombie was damaged player.");
+	entity.hp -= entity2.damage;
+	std::cout << entity2.name << " damaged " << entity.name << "\n";
 	if (entity.hp <= 0) { proceduralOutput("You dead."); return; }
 }
 
-bool CheckZone(Entity& entity1, Entity& entity2, int entity2Damage) { // player in mostrer zone?
-	if (entity1.worldCoordX >= entity2.entityCoordsZone.ZoneCoordXMinus && entity1.worldCoordX <= entity2.entityCoordsZone.ZoneCoordXPlus) { return true; }
-	else { return false; }
-	if (entity1.worldCoordY >= entity2.entityCoordsZone.ZoneCoordYMinus && entity1.worldCoordY <= entity2.entityCoordsZone.ZoneCoordYPlus) { return true; }
-	else { return false; }
+bool CheckZone(Entity entity1, Entity entity2) { // player in mostrer zone?
+	if (entity1.worldCoordX >= entity2.entityCoordsZone.ZoneCoordXMinus && entity1.worldCoordX <= entity2.entityCoordsZone.ZoneCoordXPlus && entity1.worldCoordY >= entity2.entityCoordsZone.ZoneCoordYMinus && entity1.worldCoordY <= entity2.entityCoordsZone.ZoneCoordYPlus) { return true; }
+	else {
+		return false;
+	}
+}
+
+void setZoneCoords(Entity& entity) {
+	entity.entityCoordsZone.ZoneCoordXMinus = entity.worldCoordX - 5;
+	if (entity.entityCoordsZone.ZoneCoordXMinus < 0) { entity.entityCoordsZone.ZoneCoordXMinus = 0; }
+	entity.entityCoordsZone.ZoneCoordXPlus = entity.worldCoordX + 5;
+	if (entity.entityCoordsZone.ZoneCoordXPlus > 100) { entity.entityCoordsZone.ZoneCoordXPlus = 100; }
+	entity.entityCoordsZone.ZoneCoordYMinus = entity.worldCoordY - 5;
+	if (entity.entityCoordsZone.ZoneCoordYMinus < 0) { entity.entityCoordsZone.ZoneCoordYMinus = 0; }
+	entity.entityCoordsZone.ZoneCoordYPlus = entity.worldCoordY + 5;
+	if (entity.entityCoordsZone.ZoneCoordYPlus > 100) { entity.entityCoordsZone.ZoneCoordYPlus = 100; }
 }

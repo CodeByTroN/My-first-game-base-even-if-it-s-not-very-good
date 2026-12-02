@@ -32,7 +32,7 @@ void TakeGunAction() {
 	std::cin >> temp;
 	if (temp <= 0 || temp >= 4) { std::cout << "Incorrect number."; }
 	if (temp == 1) {
-		if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+		if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 		else { EntityMove(zombie1); }
 		int temp1;
 		std::cout << "You take glock, what do (1-shoot, 2-reload, 3-animation, 4-return): ";
@@ -44,7 +44,7 @@ void TakeGunAction() {
 		if (temp1 == 4) { Menu(); }
 	}
 	if (temp == 2) {
-		if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+		if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 		else { EntityMove(zombie1); }
 		int temp2;
 		std::cout << "You take ak47, what do (1-shoot, 2-reload, 3-animationá 4-return): ";
@@ -56,7 +56,7 @@ void TakeGunAction() {
 		if (temp2 == 4) { Menu(); }
 	}
 	if (temp == 3) {
-		if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+		if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 		else { EntityMove(zombie1); }
 		int temp3;
 		std::cout << "You take sniper, what do (1-shoot, 2-reload, 3-animation, 4-return): ";
@@ -70,7 +70,7 @@ void TakeGunAction() {
 }
 
 void ActionChooseGlock() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 
 	int temp = 0;
@@ -84,11 +84,11 @@ void ActionChooseGlock() {
 	}
 
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void ActionChooseAk47() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 
 	int temp = 0;
@@ -96,17 +96,17 @@ void ActionChooseAk47() {
 	std::cin >> temp;
 	if (temp <= 0 || temp >= 4) { proceduralOutput("Incorrect choose."); return; }
 	if (temp == 1) { ActionShootAk47(ak47); }
-	if (temp == 2) {}
+	if (temp == 2) { GunAk47ActionReload(); }
 	else {
 		Menu();
 	}
 
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void ActionChooseSniper() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 
 	int temp = 0;
@@ -120,13 +120,13 @@ void ActionChooseSniper() {
 	}
 
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 
 
 void ActionShootGlock(GunsGlock& TempGlock) {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 
 	std::cout << "Shoot!" << "\n";
@@ -139,11 +139,11 @@ void ActionShootGlock(GunsGlock& TempGlock) {
 		else { ActionChooseGlock(); }
 	}
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunGlockActionReload() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	int temp = 0;
 	if (glock.GetGlockClipAmmoCurrent() <= 0) { proceduralOutput("No ammo."); return; }
@@ -154,21 +154,21 @@ void GunGlockActionReload() {
 	else {
 		ActionChooseGlock();
 	}
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunGlockActionAnimation() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	gunsAnimations::glockLookA;
 	gunsSounds::glockAnimS;
 	ActionChooseGlock();
 }
-void ActionShootAk47(GunsAk47& TempAk47) {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
-	else { EntityMove(zombie1); }
 
-	std::cout << "Shoot!" << "\n";
+void ActionShootAk47(GunsAk47& TempAk47) {
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
+	else { EntityMove(zombie1); }
+	   
 	TempAk47.shoot();
 	int temp = 0;
 	while (temp != 2) {
@@ -179,11 +179,11 @@ void ActionShootAk47(GunsAk47& TempAk47) {
 		else { ActionChooseAk47(); }
 	}
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunAk47ActionReload() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	int temp = 0;
 	if (ak47.GetAk47ClipAmmoCurrent() <= 0) { ak47.reload(); gunsAnimations::ak47ReloadA; gunsSounds::ak47ReloadS; proceduralOutput("Ak47 reloaded."); return; }
@@ -194,11 +194,11 @@ void GunAk47ActionReload() {
 	else {
 		ActionChooseAk47();
 	}
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunAk47ActionAnimation() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	gunsAnimations:ak47LookA;
 	gunsSounds::ak47AnimS;
@@ -206,7 +206,7 @@ void GunAk47ActionAnimation() {
 }
 
 void ActionShootSniper(GunsSniper& TempSniper) {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 
 	std::cout << "Shoot!" << "\n";
@@ -219,11 +219,11 @@ void ActionShootSniper(GunsSniper& TempSniper) {
 		else { ActionChooseSniper(); }
 	}
 
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunSniperActionReload() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	int temp = 0;
 	if (sniper.GetSniperClipAmmoCurrent() <= 0) { sniper.reload(); gunsAnimations::sniperReloadA; gunsSounds::sniperReloadS; proceduralOutput("Sniper reloaded."); return; }
@@ -234,16 +234,16 @@ void GunSniperActionReload() {
 	else {
 		ActionChooseSniper();
 	}
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 void GunSniperActionAnimation() {
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 	gunsAnimations::sniperLookA;
 	gunsSounds::sniperAnimS;
 	ActionChooseSniper();
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
+	if (CheckZone(player, zombie1) == true) { EntityHit(player, zombie1); EntityMove(player); }
 	else { EntityMove(zombie1); }
 }
 
@@ -251,4 +251,8 @@ void GunSniperActionAnimation() {
 void nearMonstersAction(Entity& entity) {
 	std::cout << "Near monsters: " << entity.name << ", coords: X-" << entity.worldCoordX << ", Y-" << entity.worldCoordY << "\n";
 	Menu();
+}
+
+void ActionPlayerInZone(Entity entityPlayer, Entity entityZombie) { // player in zone?
+	if(CheckZone(entityPlayer, entityZombie) == true) {}
 }

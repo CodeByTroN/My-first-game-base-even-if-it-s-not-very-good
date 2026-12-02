@@ -8,9 +8,9 @@
 #include "zombie.h"
 
 int main() {
+	srand(time(NULL));
 	SpawnEntity(player);
-	SpawnEntity(zombie1);
-	if (CheckZone(player, zombie1, 30) == true) { EntityHit(player, 30); EntityMove(player); }
-	else { EntityMove(zombie1); }
+	SpawnZombie(zombie1);
+
 	Menu();
 }
