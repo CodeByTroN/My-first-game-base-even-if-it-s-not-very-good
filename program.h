@@ -15,6 +15,10 @@ void Menu();
 
 void TakeGunAction();
 
+void GunActionsGlock();
+void GunActionsAk47();
+void GunActionsSniper();
+
 void ActionChooseGlock();
 void ActionChooseAk47();
 void ActionChooseSniper();

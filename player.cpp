@@ -6,8 +6,8 @@
 #include "sounds.h"
 
 void Player::Move() {
-	playerGoA;
-	EntityGoS;
+	PlayAnimation(PlayerAnimations::playerGoA);
+	PlaySound(EntitySounds::EntityGoS);
 	EntityMove(player);
 }
 

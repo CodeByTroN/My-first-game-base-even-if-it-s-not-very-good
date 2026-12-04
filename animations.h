@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 
-enum gunsAnimations {
+enum class GunsAnimations {
 	glockReloadA,
 	glockShootA,
 	glockLookA,
@@ -12,15 +12,19 @@ enum gunsAnimations {
 	sniperShootA,
 	sniperLookA
 };
-enum monstersAnimations {
+enum class MonstersAnimations {
 	monsterGoA,
 	monsterRunA,
 	monsterHitA
 };
-enum playerAnimations {
+enum class PlayerAnimations {
 	playerGoA,
 	playerRunA,
 	playerGetHoldOnGlockA,
 	playerGetHoldOnAk47A,
 	playerGetHoldOnSniperA
 };
+
+void PlayAnimation(GunsAnimations animations);
+void PlayAnimation(MonstersAnimations animations);
+void PlayAnimation(PlayerAnimations animations);

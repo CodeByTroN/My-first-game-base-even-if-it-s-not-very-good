@@ -3,10 +3,11 @@
 #include "animations.h"
 #include "sounds.h"
 #include "world.h"
+#include "entity.h"
 
 void EntityZombie::Move() {
-	monsterGoA;
-	EntityGoS;
+	PlayAnimation(MonstersAnimations::monsterGoA);
+	PlaySound(EntitySounds::EntityGoS);
 	EntityMove(zombie);
 }
 
@@ -21,5 +22,5 @@ void SpawnZombie(Entity& entity) {
 	entity.name = "zombie";
 	entity.damage = 30;
 
-	SetEntityZone(entity);
+	setZoneCoords(entity);
 }

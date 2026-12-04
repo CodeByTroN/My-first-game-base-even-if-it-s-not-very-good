@@ -18,6 +18,8 @@ Entity SpawnEntity(Entity& entity) {
 	if (entity.worldCoordY < 0) { entity.worldCoordY = worldYMinDistance; }
 	if (entity.worldCoordY > 100) { entity.worldCoordY = worldYMaxDistance; }
 
+	setZoneCoords(entity);
+
 	return entity;
 }
 
@@ -44,17 +46,6 @@ void EntityMove(Entity& entity) {
 	moveCoords(entity);
 }
 
-void SetEntityZone(Entity& entity) { //entity zone coords
-	entity.entityCoordsZone.ZoneCoordXPlus = entity.worldCoordX + 5;
-	if (entity.entityCoordsZone.ZoneCoordXPlus > 100) { entity.entityCoordsZone.ZoneCoordXPlus = 100; }
-	entity.entityCoordsZone.ZoneCoordXMinus = entity.worldCoordX - 5;
-	if (entity.entityCoordsZone.ZoneCoordXMinus < 0) { entity.entityCoordsZone.ZoneCoordXMinus = 0; }
-	entity.entityCoordsZone.ZoneCoordYPlus = entity.worldCoordY + 5;
-	if (entity.entityCoordsZone.ZoneCoordYPlus > 100) { entity.entityCoordsZone.ZoneCoordYPlus = 100; }
-	entity.entityCoordsZone.ZoneCoordYMinus = entity.worldCoordY - 5;
-	if (entity.entityCoordsZone.ZoneCoordYMinus < 0) { entity.entityCoordsZone.ZoneCoordYMinus = 0; }
-}
-
 void EventKilled(Entity& entity) { //entity dead
 	entity.hp = 0;
 	entity.worldCoordX = -1;
@@ -69,7 +60,7 @@ void EntityHit(Entity& entity, Entity entity2)
 	if (entity.hp <= 0) { proceduralOutput("You dead."); return; }
 }
 
-bool CheckZone(Entity entity1, Entity entity2) { // player in mostrer zone?
+bool CheckZone(Entity entity1, Entity entity2) { // entity1 in entity2 zone?
 	if (entity1.worldCoordX >= entity2.entityCoordsZone.ZoneCoordXMinus && entity1.worldCoordX <= entity2.entityCoordsZone.ZoneCoordXPlus && entity1.worldCoordY >= entity2.entityCoordsZone.ZoneCoordYMinus && entity1.worldCoordY <= entity2.entityCoordsZone.ZoneCoordYPlus) { return true; }
 	else {
 		return false;

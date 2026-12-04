@@ -1,7 +1,7 @@
 #pragma once
 #include <iostream>
 
-enum gunsSounds {
+enum class GunsSounds {
 	glockReloadS,
 	glockShootS,
 	glockAnimS,
@@ -14,15 +14,23 @@ enum gunsSounds {
 
 	emptyClipShootS
 };
-enum actionsSounds {
+
+enum class ActionsSounds {
 	actionGunPickUpS,
 	actionGetHoldOnS
 };
-enum EntitySounds {
+
+enum class EntitySounds {
 	EntityGoS,
 	EntityRunS
 };
-enum monsterSounds {
+
+enum class MonsterSounds {
 	monsterScreamS,
 	monsterHitS
 };
+
+void PlaySound(GunsSounds sound);
+void PlaySound(ActionsSounds sound);
+void PlaySound(EntitySounds sound);
+void PlaySound(MonsterSounds sound);

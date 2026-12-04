@@ -9,8 +9,8 @@ char sniperTemp;
 
 
 void GunsSniper::reload() {
-	gunsAnimations::ak47ReloadA;
-	gunsSounds::ak47ReloadS;
+	PlayAnimation(GunsAnimations::sniperReloadA);
+	PlaySound(GunsSounds::sniperReloadS);
 
 	finishReload(sniperMaxClipAmmo, sniperClipAmmoCurrent, sniperSpareClips);
 }
@@ -18,21 +18,21 @@ void GunsSniper::reload() {
 void GunsSniper::shoot() {
 	if (sniperClipAmmoCurrent <= 0)
 	{
-			gunsSounds::emptyClipShootS;
+		PlaySound(GunsSounds::emptyClipShootS);
 			std::cout << "You dont have ammo, reload.";
-		return;
+			sniper.reload();
+			GunActionsSniper();
 	}
 	std::cout << "Ammo in main clip: " << sniperClipAmmoCurrent
 		<< ", Spare clips: " << sniperSpareClips << "\n";
 	proceduralOutput("Shoot!");
 	sniperClipAmmoCurrent -= 1;
-	std::cout << "Ammo in main clip: " << sniperClipAmmoCurrent
-		<< ", Spare clips: " << sniperSpareClips << "\n";
+	PlaySound(GunsSounds::sniperShootS);
 }
 
 void GunsSniper::ShowAnimation()
 {
-		gunsAnimations::sniperLookA;
-		gunsSounds::sniperAnimS;
-		return;
+	PlayAnimation(GunsAnimations::sniperLookA);
+	PlaySound(GunsSounds::sniperAnimS);
+
 }

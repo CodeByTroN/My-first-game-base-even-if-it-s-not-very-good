@@ -9,8 +9,8 @@ char glockTemp;
 
 void GunsGlock::reload()
 {
-	gunsAnimations::glockReloadA;
-	gunsSounds::glockReloadS;
+	PlayAnimation(GunsAnimations::glockReloadA);
+	PlaySound(GunsSounds::glockReloadS);
 
 	finishReload(glockMaxClipAmmo, glockClipAmmoCurrent, GlockSpareClips);
 }
@@ -19,17 +19,18 @@ void GunsGlock::shoot()
 {
 	if (glockClipAmmoCurrent <= 0) 
 	{ 
-			gunsSounds::emptyClipShootS;
+			PlaySound(GunsSounds::emptyClipShootS);
 			std::cout << "You dont have ammo, reload.";
-		return;
+			glock.reload();
+			GunActionsGlock();
 	}
 	proceduralOutput("Shoot!");
 	glockClipAmmoCurrent -= 1;
+	PlaySound(GunsSounds::glockShootS);
 }
 
 void GunsGlock::ShowAnimation()
 {
-		gunsAnimations::glockLookA;
-		gunsSounds::glockAnimS;
-		return;
+		PlayAnimation(GunsAnimations::glockLookA);
+		PlaySound(GunsSounds::glockAnimS);
 }

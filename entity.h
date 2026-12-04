@@ -21,14 +21,14 @@ struct Entity {
 
 Entity SpawnEntity(Entity& entity);
 
-void moveCoords(Entity& entity, int numberX, int numberY);
+void moveCoords(Entity& entity);
 
 void EntityMove(Entity& entity);
-
-void SetEntityZone(Entity& entity); //entity zone coords
 
 void EventKilled(Entity& entity); //entity dead
 
 void EntityHit(Entity& entity, Entity entity2);
 
 bool CheckZone(Entity entity1, Entity entity2); // player in mostrer zone?
+
+void setZoneCoords(Entity& entity);
